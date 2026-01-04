@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api', 
+    baseURL: 'https://agricultor-backend.onrender.com/api', 
     headers: {
         'Content-Type': 'application/json',
     },
@@ -35,7 +35,7 @@ export const agricultorService = {
     },
 
     getById: async (id: string): Promise<Agricultor> => {
-        const response = await api.get(`/agricultores/${id}`); // 🔥 CRASE (backtick)
+        const response = await api.get(`/agricultores/${id}`); 
         return response.data;
     },
 
@@ -45,12 +45,12 @@ export const agricultorService = {
     },
 
     update: async (id: string, data: Partial<CreateAgricultorDto>): Promise<Agricultor> => {
-        const response = await api.patch(`/agricultores/${id}`, data); // 🔥 CRASE (backtick)
+        const response = await api.patch(`/agricultores/${id}`, data); 
         return response.data;
     },
 
     delete: async (id: string): Promise<void> => {
-        await api.delete(`/agricultores/${id}`); // 🔥 CRASE (backtick) + removido template literal errado
+        await api.delete(`/agricultores/${id}`); 
     },
 };
 

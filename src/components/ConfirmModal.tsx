@@ -16,26 +16,23 @@ export default function ConfirmModal({
   onCancel,
   isLoading = false,
 }: ConfirmModalProps) {
-  // ==========================================================================
-  // CONFIGURAÇÃO DE ESPAÇAMENTO CONTROLÁVEL
-  // Altere os valores abaixo para aumentar ou diminuir os espaçamentos
-  // ==========================================================================
+
   const spacingConfig = {
-    '--espacamento-lateral': '24px',   // Espaçamento nas laterais do modal
-    '--espacamento-inferior': '24px',  // Espaçamento na parte inferior do modal
-    '--espacamento-superior': '24px',  // Espaçamento na parte superior do modal
-    '--espacamento-entre-secoes': '20px', // Espaço entre header, mensagem e botões
-    '--padding-mensagem': '40px',      // Padding interno da caixa de mensagem
+    '--espacamento-lateral': '24px',   
+    '--espacamento-inferior': '24px',  
+    '--espacamento-superior': '24px',  
+    '--espacamento-entre-secoes': '20px', 
+    '--padding-mensagem': '40px',      
   } as React.CSSProperties;
-  // ==========================================================================
+ 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-6">
       <div 
         className="w-full max-w-lg rounded-xl bg-white shadow-xl"
-        style={spacingConfig} // Aplica as variáveis CSS ao container
+        style={spacingConfig}
       >
-        {/* Container principal com espaçamentos controlados */}
+        {/* Container principal */}
         <div 
           className="flex flex-col"
           style={{
